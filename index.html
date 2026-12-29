@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Loka Visual adalah studio desain grafis dan branding untuk UMKM & bisnis berkembang di Indonesia. Layanan identitas merek, kemasan produk, UI/UX landing page, dan konten media sosial.">
+  <meta name="theme-color" content="#14534B">
+
+  <!-- Open Graph Dasar untuk Pratinjau Tautan -->
+  <meta property="og:title" content="Loka Visual — Studio Desain Grafis & Branding">
+  <meta property="og:description" content="Membangun identitas visual yang membuat brand Anda dikenal. Portofolio & layanan desain grafis untuk UMKM Indonesia.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+
+  <title>Loka Visual — Studio Desain Grafis & Branding</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (UI/Body) & Instrument Serif (Display Editorial) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!--
+    CATATAN UNTUK PEMILIK (SEBELUM DIUNGGAH KE GITHUB PAGES):
+    - Sesuaikan nama studio, email (halo@lokavisual.id), lokasi, dan jam kerja pada bagian Contact & Footer.
+    - Sesuaikan detail proyek, harga layanan, dan testimoni sesuai portofolio asli Anda.
+  -->
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & RESET DASAR (MOBILE-FIRST)
+       Palet editorial minimalis dengan kontras tinggi & whitespace lega
+       ===================================================================== */
+    :root {
+      --bg: #F8F6F1;              /* Krem lembut */
+      --surface: #FFFFFF;         /* Permukaan kartu putih bersih */
+      --surface-alt: #F1EDE4;     /* Krem sedikit lebih gelap untuk aksen halus */
+      --ink: #171A1D;             /* Teks utama arang gelap */
+      --ink-muted: #525860;       /* Teks sekunder tetap kontras tinggi */
+      --primary: #14534B;         /* Hijau hutan / teal utama */
+      --primary-hover: #0F403A;   /* Versi gelap untuk hover */
+      --primary-soft: #E6F0EE;    /* Latar badge hijau lembut */
+      --accent: #C4623D;          /* Terakota hangat */
+      --accent-soft: #F9EBE5;     /* Latar aksen terakota lembut */
+      --border: #E4DFD5;          /* Garis tepi abu-batu */
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 2px 10px rgba(23, 26, 29, 0.04);
+      --shadow-md: 0 12px 32px rgba(23, 26, 29, 0.08);
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      --container: 1180px;
+      --header-h: 72px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 16px);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Utilitas aksesibilitas fokus keyboard */
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+    }
+
+    section {
+      padding-block: 4rem;
+    }
+
+    /* Tipografi Editorial */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background-color: var(--accent);
+      border-radius: 2px;
+    }
+
+    h1, h2, h3 {
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .display-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.4rem, 8vw, 4.15rem);
+      letter-spacing: -0.015em;
+      line-height: 1.06;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.12;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-lead {
+      color: var(--ink-muted);
+      max-width: 60ch;
+      font-size: 1rem;
+    }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
+
+    /* Tombol Konsisten */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.45rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--border);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background-color: var(--surface);
+    }
+
+    .btn-sm {
+      padding: 0.58rem 1.1rem;
+      font-size: 0.86rem;
+    }
+
+    /* =====================================================================
+       2. HEADER STICKY & NAVIGASI RESPONSIF
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--header-h);
+      background-color: rgba(248, 246, 241, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    /* Navigasi Mobile (Toggle Hamburger) */
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .site-nav {
+      position: absolute;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .site-nav.is-open {
+      display: flex;
+    }
+
+    .nav-link {
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+    }
+
+    .nav-link:hover,
+    .nav-link.is-active {
+      color: var(--primary);
+      background-color: var(--primary-soft);
+    }
+
+    .nav-cta-desktop {
+      display: none;
+    }
+
+    .nav-cta-mobile {
+      margin-top: 0.5rem;
+      width: 100%;
+    }
+
+    /* =====================================================================
+       3. HERO SECTION (HOME)
+       ===================================================================== */
+    .hero {
+      padding-top: 2.75rem;
+      padding-bottom: 3.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-desc {
+      margin-top: 1.25rem;
+      color: var(--ink-muted);
+      font-size: 1.05rem;
+      max-width: 52ch;
+    }
+
+    .hero-actions {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .hero-stats {
+      margin-top: 2.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .stat-value {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 4vw, 2.25rem);
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Kolase Mockup Editorial SVG/CSS */
+    .hero-visual {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-md);
+    }
+
+    /* =====================================================================
+       4. ABOUT SECTION (TENTANG)
+       ===================================================================== */
+    .about-section {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .about-art {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+    }
+
+    .principles-list {
+      margin-top: 2rem;
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .principle-item {
+      display: flex;
+      gap: 1rem;
+      padding: 1.15rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+    }
+
+    .principle-num {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      color: var(--accent);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 36px;
+    }
+
+    .principle-item h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .principle-item p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* =====================================================================
+       5. SERVICE SECTION (LAYANAN)
+       ===================================================================== */
+    .services-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .service-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+
+    .service-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .service-badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 400;
+    }
+
+    .service-list {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .service-list li {
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .service-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0.25rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .service-meta {
+      margin-top: auto;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .service-price-label {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    .service-price {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* =====================================================================
+       6. GALLERY SECTION (PORTOFOLIO KARYA)
+       ===================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      padding: 0.52rem 1.05rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+
+    .project-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .project-card[hidden] {
+      display: none;
+    }
+
+    .project-media {
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background-color: var(--surface-alt);
+    }
+
+    .project-media svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s var(--ease);
+    }
+
+    /* Efek hover zoom halus pada visual kartu */
+    .project-card:hover .project-media svg {
+      transform: scale(1.05);
+    }
+
+    .project-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .project-cat {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .project-body h3 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+    }
+
+    .project-summary {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    /* =====================================================================
+       7. TESTIMONI & FAQ
+       ===================================================================== */
+    .social-proof-section {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      gap: 1.25rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .testimonial-card {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .quote-text {
+      font-size: 0.95rem;
+      color: var(--ink);
+      font-style: italic;
+    }
+
+    .client-meta strong {
+      display: block;
+      font-size: 0.94rem;
+    }
+
+    .client-meta span {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* Accordion FAQ */
+    .faq-list {
+      display: grid;
+      gap: 0.75rem;
+      max-width: 780px;
+    }
+
+    .faq-item {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      padding: 1.15rem 1.35rem;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      color: var(--primary);
+      transition: transform 0.25s var(--ease);
+    }
+
+    .faq-item.is-open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s var(--ease);
+    }
+
+    .faq-panel-inner {
+      padding: 0 1.35rem 1.25rem;
+      color: var(--ink-muted);
+      font-size: 0.93rem;
+    }
+
+    /* =====================================================================
+       8. CONTACT SECTION (KONTAK)
+       ===================================================================== */
+    .contact-grid {
+      display: grid;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .contact-info-card {
+      background-color: var(--primary);
+      color: #F8F6F1;
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .contact-info-card h3 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 400;
+      color: #FFFFFF;
+    }
+
+    .contact-info-card p {
+      color: rgba(248, 246, 241, 0.85);
+      font-size: 0.95rem;
+    }
+
+    .info-list {
+      list-style: none;
+      display: grid;
+      gap: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 1.25rem;
+    }
+
+    .info-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(248, 246, 241, 0.72);
+      display: block;
+    }
+
+    .info-value {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: #FFFFFF;
+    }
+
+    .contact-note {
+      font-size: 0.8rem;
+      color: rgba(248, 246, 241, 0.72);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 1rem;
+    }
+
+    .contact-form-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: var(--surface);
+    }
+
+    .field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .field-error {
+      display: none;
+      font-size: 0.82rem;
+      color: #B42318;
+      margin-top: 0.35rem;
+      font-weight: 500;
+    }
+
+    .field.has-error input,
+    .field.has-error select,
+    .field.has-error textarea {
+      border-color: #B42318;
+      background-color: #FEF3F2;
+    }
+
+    .field.has-error .field-error {
+      display: block;
+    }
+
+    .form-success {
+      display: none;
+      text-align: left;
+      padding: 1.5rem;
+      border-radius: var(--radius-md);
+      background-color: var(--primary-soft);
+      border: 1px solid rgba(20, 83, 75, 0.25);
+    }
+
+    .form-success.is-visible {
+      display: block;
+    }
+
+    .form-success h3 {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .summary-box {
+      margin: 1rem 0 1.25rem;
+      padding: 1rem;
+      background-color: var(--surface);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    /* =====================================================================
+       9. MODAL STUDI KASUS (LIGHTBOX)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(23, 26, 29, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background-color: var(--surface);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0.85rem;
+      float: right;
+      margin: 0.85rem 0.85rem -2.6rem 0;
+      z-index: 2;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .modal-media {
+      background-color: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-media svg {
+      width: 100%;
+      height: auto;
+      max-height: 300px;
+      object-fit: cover;
+    }
+
+    .modal-content {
+      padding: 1.5rem 1.75rem 2rem;
+    }
+
+    .modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.82rem;
+    }
+
+    .modal-pill {
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .modal-client {
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .modal-content h3 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 1.25rem;
+    }
+
+    .case-details {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .case-block {
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .case-block h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .case-block p {
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+    }
+
+    /* =====================================================================
+       10. FOOTER & TOMBOL KEMBALI KE ATAS
+       ===================================================================== */
+    .site-footer {
+      background-color: var(--ink);
+      color: #F8F6F1;
+      padding-block: 2.75rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.92rem;
+      color: rgba(248, 246, 241, 0.78);
+    }
+
+    .footer-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .footer-copy {
+      font-size: 0.84rem;
+      color: rgba(248, 246, 241, 0.65);
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 40;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.25s var(--ease);
+    }
+
+    .back-to-top.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    /* Scroll Reveal Ringan */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+
+    .reveal.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
+    /* =====================================================================
+       11. BREAKPOINT TABLET (min-width: 768px)
+       ===================================================================== */
+    @media (min-width: 768px) {
+      section {
+        padding-block: 5rem;
+      }
+
+      .container {
+        padding-inline: 2rem;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .testimonials-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .contact-grid {
+        grid-template-columns: 0.9fr 1.1fr;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    /* =====================================================================
+       12. BREAKPOINT DESKTOP (min-width: 1024px)
+       ===================================================================== */
+    @media (min-width: 1024px) {
+      .nav-toggle,
+      .nav-cta-mobile {
+        display: none;
+      }
+
+      .site-nav {
+        position: static;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.35rem;
+        background: transparent;
+        border: none;
+        padding: 0;
+        box-shadow: none;
+      }
+
+      .nav-cta-desktop {
+        display: inline-flex;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 3.5rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 3.5rem;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .case-details {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================= HEADER STICKY ======================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Loka Visual Beranda">
+        <!-- Logo Geometris SVG Kustom -->
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#14534B"/>
+          <path d="M11 10V25H25" stroke="#F8F6F1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="22.5" cy="13.5" r="4" fill="#C4623D"/>
+        </svg>
+        <span>Loka Visual</span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Buka menu navigasi">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+
+      <nav id="primaryNav" class="site-nav" aria-label="Navigasi Utama">
+        <a href="#home" class="nav-link is-active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#service" class="nav-link">Service</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta-mobile">Konsultasi</a>
+      </nav>
+
+      <a href="#contact" class="btn btn-primary btn-sm nav-cta-desktop">Konsultasi</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================= HOME / HERO ======================= -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">Studio Desain Grafis & Branding</span>
+          <h1 class="display-title">Membangun Identitas Visual yang Membuat Brand Anda Dikenal</h1>
+          <p class="hero-desc">
+            Loka Visual membantu UMKM dan bisnis berkembang di Indonesia merancang logo, kemasan produk, website, serta konten media sosial yang rapi, konsisten, dan siap bersaing.
+          </p>
+          <div class="hero-actions">
+            <a href="#gallery" class="btn btn-primary">Lihat Karya</a>
+            <a href="#contact" class="btn btn-outline">Mulai Diskusi</a>
+          </div>
+          <div class="hero-stats" aria-label="Statistik Studio">
+            <div>
+              <div class="stat-value">35+</div>
+              <div class="stat-label">Proyek Selesai</div>
+            </div>
+            <div>
+              <div class="stat-value">4,9/5</div>
+              <div class="stat-label">Kepuasan Klien</div>
+            </div>
+            <div>
+              <div class="stat-value">100%</div>
+              <div class="stat-label">Desain Kustom</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolase Visual Mockup Desain Editorial Buatan SVG Sendiri -->
+        <div class="hero-visual reveal" aria-label="Kolase karya desain editorial Loka Visual">
+          <svg viewBox="0 0 560 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi kolase mockup identitas merek, kemasan, dan web">
+            <rect width="560" height="440" rx="18" fill="#F1EDE4"/>
+            <!-- Dekorasi halus -->
+            <circle cx="490" cy="70" r="88" fill="#E6F0EE"/>
+            <circle cx="75" cy="385" r="72" fill="#F9EBE5"/>
+
+            <!-- Kartu Mockup 1: Editorial Web Card -->
+            <g transform="translate(36 38)">
+              <rect width="290" height="196" rx="14" fill="#FFFFFF" stroke="#E4DFD5" stroke-width="1.5"/>
+              <circle cx="22" cy="20" r="4" fill="#C4623D"/>
+              <circle cx="36" cy="20" r="4" fill="#E4DFD5"/>
+              <circle cx="50" cy="20" r="4" fill="#14534B"/>
+              <rect x="20" y="42" width="120" height="12" rx="4" fill="#14534B"/>
+              <rect x="20" y="64" width="180" height="8" rx="4" fill="#D4CFC4"/>
+              <rect x="20" y="79" width="150" height="8" rx="4" fill="#E4DFD5"/>
+              <rect x="20" y="102" width="82" height="24" rx="12" fill="#C4623D"/>
+              <rect x="20" y="142" width="250" height="36" rx="8" fill="#F8F6F1" stroke="#E4DFD5"/>
+              <rect x="34" y="154" width="54" height="12" rx="3" fill="#14534B" opacity="0.25"/>
+              <rect x="100" y="154" width="64" height="12" rx="3" fill="#C4623D" opacity="0.35"/>
+              <rect x="176" y="154" width="76" height="12" rx="3" fill="#171A1D" opacity="0.15"/>
+            </g>
+
+            <!-- Kartu Mockup 2: Palet Warna Brand -->
+            <g transform="translate(348 38)">
+              <rect width="176" height="196" rx="14" fill="#14534B"/>
+              <text x="20" y="34" fill="#F8F6F1" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">PALET BRAND</text>
+              <rect x="20" y="52" width="136" height="28" rx="6" fill="#F8F6F1"/>
+              <rect x="20" y="88" width="136" height="28" rx="6" fill="#C4623D"/>
+              <rect x="20" y="124" width="136" height="28" rx="6" fill="#E4DFD5"/>
+              <text x="20" y="176" fill="rgba(248,246,241,0.75)" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Editorial Minimalis</text>
+            </g>
+
+            <!-- Kartu Mockup 3: Kartu Nama -->
+            <g transform="translate(36 254)">
+              <rect width="230" height="148" rx="14" fill="#171A1D"/>
+              <circle cx="192" cy="36" r="14" fill="#C4623D"/>
+              <path d="M26 42V66H48" stroke="#F8F6F1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="26" y="106" fill="#FFFFFF" font-family="Instrument Serif, Georgia, serif" font-size="22">Loka Visual</text>
+              <text x="26" y="126" fill="rgba(248,246,241,0.7)" font-family="Plus Jakarta Sans, sans-serif" font-size="10">halo@lokavisual.id</text>
+            </g>
+
+            <!-- Kartu Mockup 4: Kemasan Produk -->
+            <g transform="translate(288 254)">
+              <rect width="236" height="148" rx="14" fill="#FFFFFF" stroke="#E4DFD5" stroke-width="1.5"/>
+              <rect x="34" y="24" width="66" height="100" rx="8" fill="#E6F0EE" stroke="#14534B" stroke-width="1.5"/>
+              <rect x="44" y="42" width="46" height="32" rx="4" fill="#14534B"/>
+              <rect x="50" y="84" width="34" height="6" rx="3" fill="#C4623D"/>
+              <rect x="122" y="34" width="84" height="10" rx="4" fill="#171A1D"/>
+              <rect x="122" y="54" width="66" height="8" rx="4" fill="#D4CFC4"/>
+              <rect x="122" y="70" width="76" height="8" rx="4" fill="#E4DFD5"/>
+              <rect x="122" y="96" width="84" height="26" rx="13" fill="#F9EBE5"/>
+              <text x="164" y="113" text-anchor="middle" fill="#C4623D" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">KEMASAN</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= ABOUT / TENTANG ======================= -->
+    <section id="about" class="about-section">
+      <div class="container about-grid">
+        <div class="about-art reveal">
+          <!-- Ilustrasi SVG Abstrak Modern -->
+          <svg viewBox="0 0 420 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi abstrak proses kreatif Loka Visual">
+            <rect width="420" height="380" rx="16" fill="#FFFFFF" stroke="#E4DFD5"/>
+            <path d="M40 310 C110 200, 170 280, 240 165 C295 75, 345 125, 385 65" fill="none" stroke="#14534B" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="115" cy="240" r="36" fill="#E6F0EE"/>
+            <circle cx="240" cy="165" r="24" fill="#C4623D"/>
+            <rect x="260" y="218" width="110" height="110" rx="18" fill="#F8F6F1" stroke="#E4DFD5" stroke-width="1.5"/>
+            <circle cx="315" cy="273" r="30" fill="#14534B"/>
+            <path d="M303 273L311 281L328 264" stroke="#F8F6F1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <rect x="52" y="56" width="128" height="72" rx="12" fill="#F9EBE5"/>
+            <text x="72" y="88" fill="#C4623D" font-family="Instrument Serif, Georgia, serif" font-size="24">Editorial</text>
+            <text x="72" y="109" fill="#525860" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Rapi & Bermakna</text>
+          </svg>
+        </div>
+
+        <div class="reveal">
+          <span class="eyebrow">Tentang Kami</span>
+          <h2 class="section-title">Membantu UMKM Indonesia Tampil Setara Brand Besar</h2>
+          <p class="section-lead">
+            Loka Visual lahir dari keyakinan bahwa produk lokal berkualitas pantas didukung identitas visual yang kuat. Kami menggabungkan riset audiens, estetika editorial minimalis, dan eksekusi desain modern agar setiap titik sentuh merek Anda terasa meyakinkan.
+          </p>
+
+          <div class="principles-list">
+            <article class="principle-item">
+              <div class="principle-num">01</div>
+              <div>
+                <h3>Riset & Konteks</h3>
+                <p>Memahami cerita bisnis, karakter produk, dan kebiasaan calon pelanggan sebelum menggambar satu garis pun.</p>
+              </div>
+            </article>
+            <article class="principle-item">
+              <div class="principle-num">02</div>
+              <div>
+                <h3>Eksplorasi Visual</h3>
+                <p>Menyusun kombinasi warna, tipografi, dan komposisi yang unik serta konsisten di berbagai media promosi.</p>
+              </div>
+            </article>
+            <article class="principle-item">
+              <div class="principle-num">03</div>
+              <div>
+                <h3>Eksekusi Responsif</h3>
+                <p>Memastikan aset final siap pakai—baik untuk cetak kemasan, unggahan media sosial, maupun layar website.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= SERVICE / LAYANAN ======================= -->
+    <section id="service">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Layanan Kami</span>
+          <h2 class="section-title">Solusi Desain untuk Setiap Tahap Bisnis</h2>
+          <p class="section-lead">
+            Pilih paket layanan sesuai kebutuhan merek Anda. Harga estimasi di bawah dapat disesuaikan berdasarkan ruang lingkup proyek.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <span class="service-badge">Estimasi 7–10 Hari Kerja</span>
+            <h3>Identitas Merek & Logo</h3>
+            <ul class="service-list">
+              <li>2 opsi konsep logo utama & variasi ikon</li>
+              <li>Panduan palet warna dan tipografi brand</li>
+              <li>File master siap cetak & digital (SVG, PNG, PDF)</li>
+            </ul>
+            <div class="service-meta">
+              <div>
+                <span class="service-price-label">Mulai dari</span>
+                <span class="service-price">Rp 1.500.000</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm select-service-btn" data-service="Identitas Merek & Logo">Pilih Layanan</button>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-badge">Estimasi 10–14 Hari Kerja</span>
+            <h3>Desain Kemasan Produk</h3>
+            <ul class="service-list">
+              <li>Desain label, pouch, box, atau stiker produk</li>
+              <li>Visual mockup 3D sederhana untuk promosi</li>
+              <li>File siap kirim ke percetakan sesuai ukuran</li>
+            </ul>
+            <div class="service-meta">
+              <div>
+                <span class="service-price-label">Mulai dari</span>
+                <span class="service-price">Rp 1.200.000</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm select-service-btn" data-service="Desain Kemasan Produk">Pilih Layanan</button>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-badge">Estimasi 10–14 Hari Kerja</span>
+            <h3>UI/UX & Landing Page</h3>
+            <ul class="service-list">
+              <li>Rancangan struktur halaman & wireframe responsif</li>
+              <li>Desain antarmuka mobile-first yang rapi & cepat</li>
+              <li>Integrasi formulir kontak & pengujian lintas layar</li>
+            </ul>
+            <div class="service-meta">
+              <div>
+                <span class="service-price-label">Mulai dari</span>
+                <span class="service-price">Rp 2.500.000</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm select-service-btn" data-service="UI/UX & Landing Page">Pilih Layanan</button>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-badge">Estimasi 5–7 Hari Kerja</span>
+            <h3>Desain Konten Media Sosial</h3>
+            <ul class="service-list">
+              <li>12 template feed & story yang konsisten</li>
+              <li>Arahan hierarki teks & gaya foto produk</li>
+              <li>Format mudah diedit untuk kebutuhan rutin</li>
+            </ul>
+            <div class="service-meta">
+              <div>
+                <span class="service-price-label">Mulai dari</span>
+                <span class="service-price">Rp 850.000</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm select-service-btn" data-service="Desain Konten Media Sosial">Pilih Layanan</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= GALLERY / PORTOFOLIO ======================= -->
+    <section id="gallery">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Portofolio Karya</span>
+          <h2 class="section-title">Studi Kasus Merek Nusantara</h2>
+          <p class="section-lead">
+            Klik salah satu proyek di bawah untuk melihat ringkasan tantangan, solusi visual, dan hasil yang dicapai.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter kategori portofolio">
+          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">Semua</button>
+          <button type="button" class="filter-btn" data-filter="Branding" role="tab" aria-selected="false">Branding</button>
+          <button type="button" class="filter-btn" data-filter="Kemasan" role="tab" aria-selected="false">Kemasan</button>
+          <button type="button" class="filter-btn" data-filter="Website" role="tab" aria-selected="false">Website</button>
+          <button type="button" class="filter-btn" data-filter="Media Sosial" role="tab" aria-selected="false">Media Sosial</button>
+        </div>
+
+        <div class="portfolio-grid" id="portfolioGrid">
+          <!-- Proyek 1: Kopi KalaRasa (Branding) -->
+          <button type="button" class="project-card reveal" data-category="Branding" data-project-id="kalarasa">
+            <div class="project-media">
+              <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="400" height="300" fill="#231D1A"/>
+                <circle cx="340" cy="40" r="95" fill="#C4623D" opacity="0.22"/>
+                <rect x="65" y="75" width="165" height="105" rx="8" fill="#F8F6F1"/>
+                <circle cx="105" cy="118" r="18" fill="#231D1A"/>
+                <path d="M98 118C98 110 112 110 112 118C112 126 98 126 98 118Z" fill="#C4623D"/>
+                <text x="132" y="116" fill="#231D1A" font-family="Instrument Serif, Georgia, serif" font-size="18">KalaRasa</text>
+                <text x="132" y="131" fill="#525860" font-family="Plus Jakarta Sans, sans-serif" font-size="8" letter-spacing="1.2">KOPI NUSANTARA</text>
+                <rect x="175" y="132" width="160" height="102" rx="8" fill="#C4623D"/>
+                <text x="195" y="182" fill="#F8F6F1" font-family="Instrument Serif, Georgia, serif" font-size="22">Seduh Pelan.</text>
+                <text x="195" y="200" fill="rgba(248,246,241,0.8)" font-family="Plus Jakarta Sans, sans-serif" font-size="9">kalarasakopi.id</text>
+              </svg>
+            </div>
+            <div class="project-body">
+              <span class="project-cat">Branding</span>
+              <h3>Kopi KalaRasa</h3>
+              <p class="project-summary">Pembaruan identitas merek dan sistem kartu nama kedai kopi lokal.</p>
+            </div>
+          </button>
+
+          <!-- Proyek 2: Teh Lembah Senja (Kemasan) -->
+          <button type="button" class="project-card reveal" data-category="Kemasan" data-project-id="lembahsenja">
+            <div class="project-media">
+              <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="400" height="300" fill="#E6F0EE"/>
+                <rect x="92" y="46" width="96" height="208" rx="10" fill="#14534B"/>
+                <rect x="104" y="88" width="72" height="90" rx="6" fill="#F8F6F1"/>
+                <text x="140" y="128" text-anchor="middle" fill="#14534B" font-family="Instrument Serif, Georgia, serif" font-size="16">Lembah</text>
+                <text x="140" y="146" text-anchor="middle" fill="#C4623D" font-family="Instrument Serif, Georgia, serif" font-size="16">Senja</text>
+                <rect x="120" y="158" width="40" height="4" rx="2" fill="#E4DFD5"/>
+                <rect x="212" y="74" width="96" height="180" rx="10" fill="#FFFFFF" stroke="#14534B" stroke-width="2"/>
+                <circle cx="260" cy="138" r="24" fill="#F9EBE5"/>
+                <path d="M248 148C252 132 268 132 272 124C272 138 264 148 248 148Z" fill="#14534B"/>
+                <text x="260" y="192" text-anchor="middle" fill="#171A1D" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700">TEH OOLONG</text>
+                <text x="260" y="206" text-anchor="middle" fill="#525860" font-family="Plus Jakarta Sans, sans-serif" font-size="8">100g • Organik</text>
+              </svg>
+            </div>
+            <div class="project-body">
+              <span class="project-cat">Kemasan</span>
+              <h3>Teh Lembah Senja</h3>
+              <p class="project-summary">Desain kotak dan pouch teh artisan bernuansa tenang dan alami.</p>
+            </div>
+          </button>
+
+          <!-- Proyek 3: Aruna Ceramics (Website) -->
+          <button type="button" class="project-card reveal" data-category="Website" data-project-id="aruna">
+            <div class="project-media">
+              <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="400" height="300" fill="#F1EDE4"/>
+                <rect x="44" y="42" width="312" height="216" rx="12" fill="#FFFFFF" stroke="#E4DFD5" stroke-width="2"/>
+                <rect x="44" y="42" width="312" height="28" rx="12" fill="#171A1D"/>
+                <circle cx="62" cy="56" r="4" fill="#C4623D"/>
+                <circle cx="76" cy="56" r="4" fill="#F8F6F1" opacity="0.5"/>
+                <rect x="68" y="92" width="128" height="14" rx="4" fill="#171A1D"/>
+                <rect x="68" y="114" width="104" height="8" rx="4" fill="#D4CFC4"/>
+                <rect x="68" y="128" width="90" height="8" rx="4" fill="#E4DFD5"/>
+                <rect x="68" y="152" width="76" height="24" rx="12" fill="#14534B"/>
+                <rect x="220" y="90" width="112" height="144" rx="10" fill="#F9EBE5"/>
+                <ellipse cx="276" cy="182" rx="34" ry="38" fill="#C4623D"/>
+                <rect x="260" y="124" width="32" height="26" rx="6" fill="#C4623D"/>
+                <rect x="68" y="198" width="132" height="36" rx="8" fill="#F8F6F1" stroke="#E4DFD5"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <span class="project-cat">Website</span>
+              <h3>Aruna Ceramics</h3>
+              <p class="project-summary">Landing page katalog keramik buatan tangan dengan navigasi bersih.</p>
+            </div>
+          </button>
+
+          <!-- Proyek 4: RasaLoka Bakery (Branding) -->
+          <button type="button" class="project-card reveal" data-category="Branding" data-project-id="rasaloka">
+            <div class="project-media">
+              <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="400" height="300" fill="#F9EBE5"/>
+                <circle cx="200" cy="150" r="96" fill="#FFFFFF" stroke="#C4623D" stroke-width="2" stroke-dasharray="6 6"/>
+                <circle cx="200" cy="150" r="76" fill="#C4623D"/>
+                <text x="200" y="148" text-anchor="middle" fill="#FFFFFF" font-family="Instrument Serif, Georgia, serif" font-size="30">RasaLoka</text>
+                <text x="200" y="170" text-anchor="middle" fill="#F9EBE5" font-family="Plus Jakarta Sans, sans-serif" font-size="9" letter-spacing="2">BAKERY & PASTRY</text>
+              </svg>
+            </div>
+            <div class="project-body">
+              <span class="project-cat">Branding</span>
+              <h3>RasaLoka Bakery</h3>
+              <p class="project-summary">Identitas visual hangat lengkap dengan stempel segel kemasan roti.</p>
+            </div>
+          </button>
+
+          <!-- Proyek 5: Dapur Nirmala (Media Sosial) -->
+          <button type="button" class="project-card reveal" data-category="Media Sosial" data-project-id="nirmala">
+            <div class="project-media">
+              <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="400" height="300" fill="#14534B"/>
+                <rect x="44" y="60" width="96" height="180" rx="12" fill="#F8F6F1"/>
+                <rect x="54" y="74" width="76" height="76" rx="8" fill="#C4623D"/>
+                <rect x="54" y="164" width="60" height="8" rx="4" fill="#171A1D"/>
+                <rect x="54" y="180" width="72" height="6" rx="3" fill="#D4CFC4"/>
+                <rect x="152" y="42" width="96" height="216" rx="12" fill="#FFFFFF"/>
+                <circle cx="200" cy="112" r="30" fill="#E6F0EE"/>
+                <text x="200" y="172" text-anchor="middle" fill="#14534B" font-family="Instrument Serif, Georgia, serif" font-size="16">Dapur Nirmala</text>
+                <rect x="170" y="190" width="60" height="20" rx="10" fill="#C4623D"/>
+                <rect x="260" y="60" width="96" height="180" rx="12" fill="#F9EBE5"/>
+                <rect x="272" y="78" width="72" height="90" rx="8" fill="#14534B"/>
+                <rect x="272" y="182" width="66" height="8" rx="4" fill="#C4623D"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <span class="project-cat">Media Sosial</span>
+              <h3>Dapur Nirmala</h3>
+              <p class="project-summary">Sistem 12 template konten edukasi resep & promosi katering harian.</p>
+            </div>
+          </button>
+
+          <!-- Proyek 6: Seruni Skincare (Kemasan) -->
+          <button type="button" class="project-card reveal" data-category="Kemasan" data-project-id="seruni">
+            <div class="project-media">
+              <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="400" height="300" fill="#F8F6F1"/>
+                <circle cx="200" cy="160" r="105" fill="#E6F0EE"/>
+                <rect x="148" y="64" width="32" height="34" rx="4" fill="#171A1D"/>
+                <rect x="132" y="96" width="64" height="136" rx="16" fill="#FFFFFF" stroke="#14534B" stroke-width="2"/>
+                <rect x="142" y="132" width="44" height="66" rx="4" fill="#F9EBE5"/>
+                <text x="164" y="168" text-anchor="middle" fill="#14534B" font-family="Instrument Serif, Georgia, serif" font-size="14">Seruni</text>
+                <rect x="214" y="114" width="58" height="118" rx="8" fill="#14534B"/>
+                <rect x="224" y="138" width="38" height="58" rx="4" fill="#F8F6F1"/>
+                <text x="243" y="170" text-anchor="middle" fill="#C4623D" font-family="Plus Jakarta Sans, sans-serif" font-size="7" font-weight="700">SERUM</text>
+              </svg>
+            </div>
+            <div class="project-body">
+              <span class="project-cat">Kemasan</span>
+              <h3>Seruni Skincare</h3>
+              <p class="project-summary">Desain botol dropper & dus minimalis untuk lini perawatan botanical.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= TESTIMONI & FAQ ======================= -->
+    <section class="social-proof-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Kata Klien</span>
+          <h2 class="section-title">Dipercaya Pemilik Usaha & Brand Lokal</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card reveal">
+            <p class="quote-text">“Setelah identitas baru dari Loka Visual diterapkan, pelanggan kami jauh lebih mudah mengenali produk di rak maupun Instagram.”</p>
+            <div class="client-meta">
+              <strong>Raka Pratama</strong>
+              <span>Founder Kopi KalaRasa</span>
+            </div>
+          </article>
+          <article class="testimonial-card reveal">
+            <p class="quote-text">“Proses komunikasinya sangat jelas. Revisi cepat dan file cetak untuk kemasan langsung diterima percetakan tanpa kendala.”</p>
+            <div class="client-meta">
+              <strong>Nadia Kusuma</strong>
+              <span>Owner Teh Lembah Senja</span>
+            </div>
+          </article>
+          <article class="testimonial-card reveal">
+            <p class="quote-text">“Landing page kami sekarang tampil rapi di HP dan laptop. Banyak calon klien baru langsung menghubungi lewat formulir kontak.”</p>
+            <div class="client-meta">
+              <strong>Dina Maharani</strong>
+              <span>Aruna Ceramics</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-header reveal" style="margin-bottom: 1.5rem;">
+          <span class="eyebrow">Tanya Jawab</span>
+          <h2 class="section-title">Pertanyaan yang Sering Diajukan</h2>
+        </div>
+
+        <div class="faq-list reveal" id="faqList">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Berapa kali revisi yang termasuk dalam paket?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Setiap layanan sudah mencakup hingga 3 kali revisi minor agar hasil akhir benar-benar sesuai dengan kebutuhan dan karakter merek Anda.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Apa saja format file yang akan saya terima?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Anda akan menerima file siap pakai untuk digital (PNG, JPG, SVG/WebP) serta file siap cetak beresolusi tinggi (PDF) lengkap dengan panduan warna.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Bagaimana alur kerja sama dari awal sampai selesai?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Dimulai dari pengisian formulir konsultasi, sesi diskusi brief singkat, tahap eksplorasi konsep visual, revisi terarah, hingga penyerahan seluruh aset final.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= CONTACT / KONTAK ======================= -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Hubungi Kami</span>
+          <h2 class="section-title">Mulai Proyek Bersama Loka Visual</h2>
+          <p class="section-lead">
+            Ceritakan kebutuhan desain atau website Anda. Tim kami akan membalas dalam 1×24 jam kerja.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <aside class="contact-info-card reveal">
+            <div>
+              <h3>Mari Berdiskusi</h3>
+              <p>Kami terbuka untuk proyek branding, kemasan, website portofolio, maupun kerja sama bulanan UMKM.</p>
+            </div>
+            <ul class="info-list">
+              <li>
+                <span class="info-label">Email</span>
+                <a href="mailto:halo@lokavisual.id" class="info-value">halo@lokavisual.id</a>
+              </li>
+              <li>
+                <span class="info-label">Lokasi</span>
+                <span class="info-value">Indonesia (Remote Friendly)</span>
+              </li>
+              <li>
+                <span class="info-label">Jam Kerja</span>
+                <span class="info-value">Senin–Jumat, 09.00–17.00 WIB</span>
+              </li>
+            </ul>
+            <p class="contact-note">Catatan: Informasi kontak di atas dapat diganti sesuai data pemilik sebelum dipublikasikan ke GitHub Pages.</p>
+          </aside>
+
+          <div class="contact-form-card reveal">
+            <form id="contactForm" novalidate>
+              <div class="form-grid">
+                <div class="field" id="fieldName">
+                  <label for="fullName">Nama Lengkap</label>
+                  <input type="text" id="fullName" name="fullName" placeholder="Contoh: Raka Pratama" required>
+                  <span class="field-error">Nama lengkap wajib diisi.</span>
+                </div>
+
+                <div class="field" id="fieldEmail">
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email" placeholder="nama@domain.com" required>
+                  <span class="field-error">Masukkan alamat email yang valid.</span>
+                </div>
+
+                <div class="field" id="fieldService">
+                  <label for="serviceSelect">Pilihan Layanan</label>
+                  <select id="serviceSelect" name="serviceSelect" required>
+                    <option value="">-- Pilih layanan --</option>
+                    <option value="Identitas Merek & Logo">Identitas Merek & Logo</option>
+                    <option value="Desain Kemasan Produk">Desain Kemasan Produk</option>
+                    <option value="UI/UX & Landing Page">UI/UX & Landing Page</option>
+                    <option value="Desain Konten Media Sosial">Desain Konten Media Sosial</option>
+                  </select>
+                  <span class="field-error">Silakan pilih salah satu layanan.</span>
+                </div>
+
+                <div class="field" id="fieldMessage">
+                  <label for="message">Pesan</label>
+                  <textarea id="message" name="message" placeholder="Ceritakan singkat tentang bisnis, kebutuhan, dan target waktu Anda..." required></textarea>
+                  <span class="field-error">Pesan wajib diisi agar kami dapat memahami kebutuhan Anda.</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Pesan Konsultasi</button>
+              </div>
+            </form>
+
+            <!-- Tampilan Sukses Tanpa Backend Error -->
+            <div id="formSuccess" class="form-success" role="status" aria-live="polite">
+              <h3>Pesan Berhasil Terkirim</h3>
+              <p>Terima kasih telah menghubungi Loka Visual. Berikut ringkasan pesan yang kami terima:</p>
+              <div id="successSummary" class="summary-box"></div>
+              <button type="button" id="resetFormBtn" class="btn btn-outline btn-sm">Kirim Pesan Baru</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#home" class="brand" style="color: #F8F6F1;">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#14534B"/>
+          <path d="M11 10V25H25" stroke="#F8F6F1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="22.5" cy="13.5" r="4" fill="#C4623D"/>
+        </svg>
+        <span>Loka Visual</span>
+      </a>
+
+      <nav class="footer-links" aria-label="Tautan cepat footer">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#service">Service</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <p class="footer-copy">© 2026 Loka Visual. Hak cipta dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- Tombol Melayang Kembali ke Atas -->
+  <button type="button" id="backToTop" class="back-to-top" aria-label="Kembali ke atas">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="19" x2="12" y2="5"/>
+      <polyline points="5 12 12 5 19 12"/>
+    </svg>
+  </button>
+
+  <!-- ======================= MODAL STUDI KASUS ======================= -->
+  <div id="caseModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <button type="button" id="modalClose" class="modal-close" aria-label="Tutup detail studi kasus">&times;</button>
+      <div id="modalMedia" class="modal-media"></div>
+      <div class="modal-content">
+        <div class="modal-meta">
+          <span id="modalCategory" class="modal-pill"></span>
+          <span id="modalClient" class="modal-client"></span>
+        </div>
+        <h3 id="modalTitle"></h3>
+        <div class="case-details">
+          <div class="case-block">
+            <h4>Tantangan</h4>
+            <p id="modalChallenge"></p>
+          </div>
+          <div class="case-block">
+            <h4>Solusi Visual</h4>
+            <p id="modalSolution"></p>
+          </div>
+          <div class="case-block">
+            <h4>Hasil</h4>
+            <p id="modalResult"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= JAVASCRIPT AMAN ======================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Data Studi Kasus Portofolio
+      var projectsData = {
+        kalarasa: {
+          title: 'Kopi KalaRasa',
+          client: 'Kedai Kopi KalaRasa',
+          category: 'Branding',
+          challenge: 'Identitas lama terlihat generik dan kurang menonjolkan karakter kopi seduh manual asal Nusantara.',
+          solution: 'Merancang ulang logo geometris hangat, memadukan warna kopi gelap dan terakota dengan tipografi editorial yang rapi.',
+          result: 'Pengenalan merek meningkat di media sosial dan pesanan paket kopi biji naik konsisten dalam 2 bulan.'
+        },
+        lembahsenja: {
+          title: 'Teh Lembah Senja',
+          client: 'Teh Lembah Senja Artisan',
+          category: 'Kemasan',
+          challenge: 'Kemasan sebelumnya tampak terlalu ramai sehingga nilai organik dan premium produk kurang tersampaikan.',
+          solution: 'Menyederhanakan tata letak label dengan palet hijau hutan lembut, ruang kosong lega, dan hierarki informasi yang jelas.',
+          result: 'Produk lebih mudah menembus rak toko oleh-oleh lokal dan mendapat umpan balik positif dari pembeli.'
+        },
+        aruna: {
+          title: 'Aruna Ceramics',
+          client: 'Studio Aruna Ceramics',
+          category: 'Website',
+          challenge: 'Katalog produk masih dikirim manual lewat PDF berat sehingga calon pembeli kesulitan menjelajahi koleksi di ponsel.',
+          solution: 'Membangun landing page mobile-first dengan navigasi sederhana, galeri produk bersih, dan formulir pemesanan cepat.',
+          result: 'Waktu tunggu informasi berkurang drastis dan jumlah pertanyaan proyek dari klien kafe meningkat.'
+        },
+        rasaloka: {
+          title: 'RasaLoka Bakery',
+          client: 'RasaLoka Bakery & Pastry',
+          category: 'Branding',
+          challenge: 'Tampilan stiker kotak roti tidak seragam antara produk roti tawar, pastry, dan hampers musiman.',
+          solution: 'Membuat emblem merek serbaguna dengan warna terakota hangat yang mudah diaplikasikan sebagai stempel maupun stiker segel.',
+          result: 'Kemasan hampers terlihat lebih profesional dan meningkatkan minat pesanan korporat.'
+        },
+        nirmala: {
+          title: 'Dapur Nirmala',
+          client: 'Katering Dapur Nirmala',
+          category: 'Media Sosial',
+          challenge: 'Feed Instagram terlihat tidak konsisten karena setiap unggahan memakai font dan warna yang berubah-ubah.',
+          solution: 'Menyusun 12 template siap pakai untuk menu mingguan, edukasi bahan, dan testimoni pelanggan dengan sistem warna padu.',
+          result: 'Waktu produksi konten mingguan lebih hemat dan tingkat interaksi unggahan menu meningkat.'
+        },
+        seruni: {
+          title: 'Seruni Skincare',
+          client: 'Seruni Botanical Care',
+          category: 'Kemasan',
+          challenge: 'Informasi kandungan utama pada botol kecil sulit terbaca oleh pembeli.',
+          solution: 'Menerapkan tipografi minimalis berjarak lega dan pengkodean warna lembut untuk membedakan varian serum.',
+          result: 'Tampilan produk tampil lebih tepercaya dan siap bersaing di marketplace nasional.'
+        }
+      };
+
+      // 1. Toggle Menu Hamburger Mobile
+      var navToggle = document.getElementById('navToggle');
+      var primaryNav = document.getElementById('primaryNav');
+      var navLinks = document.querySelectorAll('.nav-link');
+
+      if (navToggle && primaryNav) {
+        navToggle.addEventListener('click', function () {
+          var isOpen = primaryNav.classList.toggle('is-open');
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        navLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            primaryNav.classList.remove('is-open');
+            navToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 2. Indikator Link Navigasi Aktif & Tombol Kembali ke Atas
+      var sections = document.querySelectorAll('main section[id]');
+      var backToTop = document.getElementById('backToTop');
+
+      function updateOnScroll() {
+        var scrollY = window.scrollY;
+
+        if (backToTop) {
+          backToTop.classList.toggle('is-visible', scrollY > 420);
+        }
+
+        sections.forEach(function (section) {
+          var top = section.offsetTop - 120;
+          var height = section.offsetHeight;
+          var id = section.getAttribute('id');
+
+          if (scrollY >= top && scrollY < top + height) {
+            navLinks.forEach(function (link) {
+              var match = link.getAttribute('href') === '#' + id;
+              link.classList.toggle('is-active', match);
+            });
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateOnScroll, { passive: true });
+      updateOnScroll();
+
+      if (backToTop) {
+        backToTop.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // 3. Scroll Reveal Ringan (Menghormati prefers-reduced-motion)
+      var revealItems = document.querySelectorAll('.reveal');
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!prefersReduced && 'IntersectionObserver' in window) {
+        var revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        revealItems.forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      } else {
+        revealItems.forEach(function (el) {
+          el.classList.add('is-revealed');
+        });
+      }
+
+      // 4. Tombol "Pilih Layanan" -> Gulir ke Contact & Isi Dropdown
+      var serviceBtns = document.querySelectorAll('.select-service-btn');
+      var serviceSelect = document.getElementById('serviceSelect');
+      var contactSection = document.getElementById('contact');
+
+      serviceBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var chosen = btn.getAttribute('data-service');
+          if (serviceSelect && chosen) {
+            serviceSelect.value = chosen;
+          }
+          if (contactSection) {
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      // 5. Filter Kategori Portofolio
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      var projectCards = document.querySelectorAll('.project-card');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+
+          filterBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+
+          projectCards.forEach(function (card) {
+            var cat = card.getAttribute('data-category');
+            var show = filter === 'all' || cat === filter;
+            card.hidden = !show;
+          });
+        });
+      });
+
+      // 6. Modal Studi Kasus (Lightbox)
+      var caseModal = document.getElementById('caseModal');
+      var modalClose = document.getElementById('modalClose');
+      var modalMedia = document.getElementById('modalMedia');
+      var modalCategory = document.getElementById('modalCategory');
+      var modalClient = document.getElementById('modalClient');
+      var modalTitle = document.getElementById('modalTitle');
+      var modalChallenge = document.getElementById('modalChallenge');
+      var modalSolution = document.getElementById('modalSolution');
+      var modalResult = document.getElementById('modalResult');
+
+      function openModal(card) {
+        var id = card.getAttribute('data-project-id');
+        var data = projectsData[id];
+        if (!data || !caseModal) return;
+
+        var svg = card.querySelector('.project-media svg');
+        if (modalMedia && svg) {
+          modalMedia.innerHTML = svg.outerHTML;
+        }
+        if (modalCategory) modalCategory.textContent = data.category;
+        if (modalClient) modalClient.textContent = 'Klien: ' + data.client;
+        if (modalTitle) modalTitle.textContent = data.title;
+        if (modalChallenge) modalChallenge.textContent = data.challenge;
+        if (modalSolution) modalSolution.textContent = data.solution;
+        if (modalResult) modalResult.textContent = data.result;
+
+        caseModal.classList.add('is-open');
+        caseModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        if (!caseModal) return;
+        caseModal.classList.remove('is-open');
+        caseModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      projectCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          openModal(card);
+        });
+      });
+
+      if (modalClose) {
+        modalClose.addEventListener('click', closeModal);
+      }
+
+      if (caseModal) {
+        caseModal.addEventListener('click', function (e) {
+          if (e.target === caseModal) closeModal();
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && caseModal && caseModal.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
+
+      // 7. Accordion FAQ Interaktif
+      var faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(function (item) {
+        var trigger = item.querySelector('.faq-trigger');
+        var panel = item.querySelector('.faq-panel');
+        if (!trigger || !panel) return;
+
+        trigger.addEventListener('click', function () {
+          var isOpen = item.classList.toggle('is-open');
+          trigger.setAttribute('aria-expanded', String(isOpen));
+          panel.style.maxHeight = isOpen ? panel.scrollHeight + 'px' : '0px';
+        });
+      });
+
+      // 8. Validasi Formulir Kontak & Ringkasan Sukses
+      var contactForm = document.getElementById('contactForm');
+      var formSuccess = document.getElementById('formSuccess');
+      var successSummary = document.getElementById('successSummary');
+      var resetFormBtn = document.getElementById('resetFormBtn');
+
+      function setFieldError(fieldId, hasError) {
+        var el = document.getElementById(fieldId);
+        if (el) el.classList.toggle('has-error', hasError);
+      }
+
+      function escapeHtml(text) {
+        var div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          var fullName = document.getElementById('fullName');
+          var email = document.getElementById('email');
+          var message = document.getElementById('message');
+
+          var nameVal = fullName ? fullName.value.trim() : '';
+          var emailVal = email ? email.value.trim() : '';
+          var serviceVal = serviceSelect ? serviceSelect.value.trim() : '';
+          var msgVal = message ? message.value.trim() : '';
+          var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+          var nameErr = nameVal === '';
+          var emailErr = !emailRegex.test(emailVal);
+          var serviceErr = serviceVal === '';
+          var msgErr = msgVal === '';
+
+          setFieldError('fieldName', nameErr);
+          setFieldError('fieldEmail', emailErr);
+          setFieldError('fieldService', serviceErr);
+          setFieldError('fieldMessage', msgErr);
+
+          if (nameErr || emailErr || serviceErr || msgErr) {
+            return;
+          }
+
+          if (successSummary) {
+            successSummary.innerHTML =
+              '<div><strong>Nama:</strong> ' + escapeHtml(nameVal) + '</div>' +
+              '<div><strong>Email:</strong> ' + escapeHtml(emailVal) + '</div>' +
+              '<div><strong>Layanan:</strong> ' + escapeHtml(serviceVal) + '</div>' +
+              '<div><strong>Pesan:</strong> ' + escapeHtml(msgVal) + '</div>';
+          }
+
+          contactForm.style.display = 'none';
+          if (formSuccess) formSuccess.classList.add('is-visible');
+        });
+      }
+
+      if (resetFormBtn && contactForm && formSuccess) {
+        resetFormBtn.addEventListener('click', function () {
+          contactForm.reset();
+          contactForm.style.display = 'block';
+          formSuccess.classList.remove('is-visible');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
